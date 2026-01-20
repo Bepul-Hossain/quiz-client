@@ -1,0 +1,12 @@
+<p>Basic of React forms</p>
+<form [formGroup]="profileForm" (ngSubmit)="submitData()">
+    <input type="text" placeholder="Enter name" formControlName="name"/>
+    <br><br>
+    <input type="text" placeholder="Enter name" formControlName="email" />
+    <br><br>
+    <input type="text" placeholder="Enter name" formControlName="password" />
+    <br><br>
+
+    <button >Get info+</button>
+    <button type="button" (click)="setValue()">Set info</button>
+</form>

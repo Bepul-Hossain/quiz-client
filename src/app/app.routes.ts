@@ -19,5 +19,11 @@ export const routes: Routes = [
        loadComponent:() =>{
            return import('./quiz/quiz').then((m)=>m.Quiz)
        }, 
+    },
+    {
+       path: 'testform',
+       loadComponent:() =>{
+           return import('./testform/testform').then((m)=>m.Testform)
+       }, 
     }
 ];

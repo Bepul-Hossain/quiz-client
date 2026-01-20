@@ -1,15 +1,10 @@
 import { NgClass } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
-import { form, FormField } from '@angular/forms/signals'
-
-interface QuizData {
-  email: string;
-  password: string;
-}
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-quiz',
-  imports: [NgClass, FormField],
+  imports: [NgClass, ReactiveFormsModule],
   templateUrl: './quiz.html',
   styleUrl: './quiz.scss',
 })
@@ -18,10 +13,6 @@ export class Quiz implements OnInit {
   selected: string = "selected"
   isSelected: boolean = false
   selectedAnswers: string[] = [];
-
-  quizModel = signal<QuizData[]>([])
-  quizForm = form(this.quizModel);
-  
 
   ngOnInit(): void {
     this.options.set([
@@ -49,7 +40,39 @@ export class Quiz implements OnInit {
         d: 'Network Package Manager',
         ans: 'c'
       }
-    ]
-    )
+    ]);
+  }
+
+  quizForm = new FormGroup({
+    questionNum: new FormControl(),
+    optionChoose: new FormControl(),
+  })
+
+
+  submitQuiz() {
+    console.log("===============");
+
+    // console.log(this.quizForm.value);
+  }
+
+  //===================================================================
+  profileForm = new FormGroup({
+    name: new FormControl(),
+    email: new FormControl(),
+    password: new FormControl()
+  })
+
+  submitData() {
+    console.log("===>>>");
+
+    console.log(this.profileForm.value);
+
+  }
+  setValue() {
+    this.profileForm.setValue({
+      name: 'bepul',
+      email: 'bepul@ghmail.com',
+      password: 'sldkfj'
+    })
   }
 }

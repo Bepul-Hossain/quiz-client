@@ -1,18 +1,3 @@
-<!-- @for (item of options(); track $index) {
-    <div>
-        <p>{{item.question}}</p>
-        <ol>
-             <li>{{item.a}}</li>
-             <li>{{item.b}}</li>
-             <li>{{item.c}}</li>
-             <li>{{item.d}}</li>
-        </ol>
-    </div>
-}
- -->
-
-
-
 <div class="exam-container">
     <!-- Header -->
     <header class="exam-header">
@@ -26,48 +11,66 @@
     </header>
 
     <!-- Question Card -->
-    @for (item of options(); track $index) {
+    <form [formGroup]="quizForm" (ngSubmit)="submitQuiz()">
+        @for (item of options(); track $index) {
+        <section class="question-card">
+            <h3 class="question-title">
+                <span class="question-number">{{$index + 1}}. </span>
+                <span>{{item.question}}</span>
+            </h3>
+            <ol class="options" [formGroup]="quizForm">
+                <li class="option">
+                     <label>
+            <input
+              type="radio"
+              [value]="'a'"
+              [formControlName]="'i'"
+            />
+            <span>a</span> {{ item.a }}
+          </label>
+                </li>
 
-    <section class="question-card">
-        <h3 class="question-title">
-            <span class="question-number">{{$index + 1}}. </span>
-            <span>{{item.question}}</span>
-        </h3>
+                <li class="option" (click)="selectedAnswers[$index]='b'"
+                    [ngClass]="selectedAnswers[$index]==='b'? 'selected': ''">
+                    <input type="radio" name="q{{$index}}" [checked]="selectedAnswers[$index]==='b'" />
+                    <span class="option-number">b</span>
+                    <span class="option-text">{{item.b}} </span>
+                </li>
 
-        <ol class="options">
-            <li class="option" (click)="selectedAnswers[$index] = 'a'"
-                [ngClass]="selectedAnswers[$index] === 'a' ? 'selected' : ''">
-                <input type="radio" name="q{{$index}}" [checked]="selectedAnswers[$index] === 'a'" />
-                <span class="option-number">a</span>
-                <span class="option-text">{{item.a}} </span>
-            </li>
-
-            <li class="option" (click)="selectedAnswers[$index]='b'"
-                [ngClass]="selectedAnswers[$index]==='b'? 'selected': ''">
-                <input type="radio" name="q{{$index}}" [checked]="selectedAnswers[$index]==='b'" />
-                <span class="option-number">b</span>
-                <span class="option-text">{{item.b}} </span>
-            </li>
-
-            <li class="option" (click)="selectedAnswers[$index]='c'"
-                [ngClass]="selectedAnswers[$index]==='c'? 'selected': ''">
-                <input type="radio" name="q{{$index}}" [checked]="selectedAnswers[$index]==='c'" />
-                <span class="option-number">c</span>
-                <span class="option-text">{{item.c}} </span>
-            </li>
-            <li class="option" (click)="selectedAnswers[$index]='d'"
-                [ngClass]="selectedAnswers[$index]==='d'? 'selected': ''">
-                <input type="radio" name="q{{$index}}" [checked]="selectedAnswers[$index]==='d'" />
-                <span class="option-number">d</span>
-                <span class="option-text">{{item.d}} </span>
-            </li>
-        </ol>
-    </section>
-    }
-    <!-- Footer -->
-    <footer class="exam-footer">
-        <button class="btn secondary">← Back</button>
-        <div class="answered">1/10 Questions Answered</div>
-        <button class="btn primary">Finish Exam →</button>
-    </footer>
+                <li class="option" (click)="selectedAnswers[$index]='c'"
+                    [ngClass]="selectedAnswers[$index]==='c'? 'selected': ''">
+                    <input type="radio" name="q{{$index}}" [checked]="selectedAnswers[$index]==='c'" />
+                    <span class="option-number">c</span>
+                    <span class="option-text">{{item.c}} </span>
+                </li>
+                <li class="option" (click)="selectedAnswers[$index]='d'"
+                    [ngClass]="selectedAnswers[$index]==='d'? 'selected': ''">
+                    <input type="radio" name="q{{$index}}" [checked]="selectedAnswers[$index]==='d'" />
+                    <span class="option-number">d</span>
+                    <span class="option-text">{{item.d}} </span>
+                </li>
+            </ol>
+        </section>
+        }
+        <!-- Footer -->
+        <footer class="exam-footer">
+            <button class="btn secondary" type="button">← Back</button>
+            <div class="answered">1/10 Questions Answered</div>
+            <button class="btn primary">Finish Exam →</button>
+        </footer>
+    </form>
 </div>
+
+
+<p>Basic of React forms</p>
+<form [formGroup]="profileForm" (ngSubmit)="submitData()">
+    <input type="text" placeholder="Enter name" formControlName="name"/>
+    <br><br>
+    <input type="text" placeholder="Enter name" formControlName="email" />
+    <br><br>
+    <input type="text" placeholder="Enter name" formControlName="password" />
+    <br><br>
+
+    <button >Get info+</button>
+    <button type="button" (click)="setValue()">Set info</button>
+</form>
