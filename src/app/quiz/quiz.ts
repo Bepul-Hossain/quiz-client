@@ -1,13 +1,28 @@
+import { NgClass } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
+import { form, FormField } from '@angular/forms/signals'
+
+interface QuizData {
+  email: string;
+  password: string;
+}
 
 @Component({
   selector: 'app-quiz',
-  imports: [],
+  imports: [NgClass, FormField],
   templateUrl: './quiz.html',
   styleUrl: './quiz.scss',
 })
 export class Quiz implements OnInit {
   options = signal<any>([])
+  selected: string = "selected"
+  isSelected: boolean = false
+  selectedAnswers: string[] = [];
+
+  quizModel = signal<QuizData[]>([])
+  quizForm = form(this.quizModel);
+  
+
   ngOnInit(): void {
     this.options.set([
       {
